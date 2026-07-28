@@ -329,9 +329,20 @@
     to   { transform: translate(2%, 1%) scale(1.06); }
   }
 
+  .book-shelf {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: flex-start;
+    width: min(92vw, 380px);
+    flex-wrap: wrap;
+  }
+
   .book {
     position: relative;
-    width: min(86vw, 340px);
+    width: 100%;
+    max-width: 340px;
+    flex: 1 1 150px;
     perspective: 1400px;
     text-align: center;
     animation: book-rise 1.1s ease-out both;
@@ -559,27 +570,126 @@
     from { opacity: 0; }
     to { opacity: 1; }
   }
+
+  /* ---------- Estantería con dos libros ---------- */
+  .book-shelf .cover-face {
+    padding: 34px 16px 28px;
+  }
+
+  .book-shelf .gate-sigil {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+  }
+
+  .book-shelf .gate-title {
+    font-size: 24px;
+  }
+
+  .book-shelf .gate-sub {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .book-shelf .gate-divider {
+    margin: 16px auto;
+  }
+
+  .book-shelf .gate-warnings li.warning-title {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .book-shelf .gate-warnings li.warning-body {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .book-shelf .gate-btn {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 12px 6px;
+  }
+
+  .book--dark .cover-face {
+    background: linear-gradient(160deg, #100807, #030201 70%);
+    border-color: #3c2c10;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.75),
+      0 25px 60px rgba(0,0,0,0.85),
+      inset 0 0 40px rgba(0,0,0,0.75);
+  }
+
+  .book--dark .gate-title {
+    color: #7f1b21;
+    text-shadow: 0 0 16px rgba(127,27,33,0.4);
+  }
+
+  .book--dark .gate-sub {
+    color: #6d5f47;
+  }
+
+  .book--dark .gate-warnings li.warning-title {
+    color: #7f1b21;
+  }
+
+  .book--dark .gate-warnings li.warning-body {
+    color: #6d5f47;
+  }
+
+  .book--dark .gate-btn {
+    border-color: #4a0d12;
+    color: #7f1b21;
+  }
+
+  .book--dark .gate-btn:hover,
+  .book--dark .gate-btn:focus-visible {
+    background: rgba(74,13,18,0.2);
+    color: #d98d92;
+    box-shadow: 0 0 18px rgba(74,13,18,0.45);
+  }
 </style>
 </head>
 <body>
 <div id="gate">
   <div class="gate-mist"></div>
-  <div class="book">
-    <div class="cover-face">
-      <svg class="gate-sigil" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 32C12 14 26 6 32 6C38 6 52 14 62 32C52 50 38 58 32 58C26 58 12 50 2 32Z"
-              fill="none" stroke="#a9852f" stroke-width="1.2" opacity="0.8"/>
-        <circle cx="32" cy="32" r="9" fill="none" stroke="#6d1420" stroke-width="1.4"/>
-        <circle cx="32" cy="32" r="2.4" fill="#a9852f"/>
-      </svg>
-      <div class="gate-title">Núcleos de Sangre</div>
-      <div class="gate-sub">Manuscrito confiscado · Clase XXXXX</div>
-      <div class="gate-divider"></div>
-      <ul class="gate-warnings">
-        <li class="warning-title">Lectura prohibida</li>
-        <li class="warning-body">Este fragmento sólo puede ser leído por quienes pertenecen al círculo directo del Señor Tenebroso. Cualquier otro intento de acceso queda registrado.</li>
-      </ul>
-      <button class="gate-btn" id="enterBtn">Leer bajo mi propio riesgo</button>
+  <div class="book-shelf">
+    <div class="book">
+      <div class="cover-face">
+        <svg class="gate-sigil" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 32C12 14 26 6 32 6C38 6 52 14 62 32C52 50 38 58 32 58C26 58 12 50 2 32Z"
+                fill="none" stroke="#a9852f" stroke-width="1.2" opacity="0.8"/>
+          <circle cx="32" cy="32" r="9" fill="none" stroke="#6d1420" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="2.4" fill="#a9852f"/>
+        </svg>
+        <div class="gate-title">Núcleos de Sangre</div>
+        <div class="gate-sub">Manuscrito confiscado · Clase XXXXX</div>
+        <div class="gate-divider"></div>
+        <ul class="gate-warnings">
+          <li class="warning-title">Lectura prohibida</li>
+          <li class="warning-body">Este fragmento sólo puede ser leído por quienes pertenecen al círculo directo del Señor Tenebroso. Cualquier otro intento de acceso queda registrado.</li>
+        </ul>
+        <button class="gate-btn" id="enterBtn">Leer bajo mi propio riesgo</button>
+      </div>
+    </div>
+
+    <div class="book book--dark">
+      <div class="cover-face">
+        <svg class="gate-sigil" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 32C12 14 26 6 32 6C38 6 52 14 62 32C52 50 38 58 32 58C26 58 12 50 2 32Z"
+                fill="none" stroke="#6b4f1a" stroke-width="1.2" opacity="0.75"/>
+          <circle cx="32" cy="32" r="9" fill="none" stroke="#7f1b21" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="2.4" fill="#7f1b21"/>
+        </svg>
+        <div class="gate-title">El Sometimiento</div>
+        <div class="gate-sub">Tratado prohibido · Clase Prohibida Absoluta</div>
+        <div class="gate-divider"></div>
+        <ul class="gate-warnings">
+          <li class="warning-title">Lectura prohibida</li>
+          <li class="warning-body">Este texto sólo puede ser leído por quienes pertenecen al círculo directo del Señor Tenebroso. Cualquier otro intento de acceso queda registrado.</li>
+        </ul>
+        <button class="gate-btn" id="enterBtn2">Leer bajo mi propio riesgo</button>
+      </div>
     </div>
   </div>
 </div>
@@ -696,6 +806,14 @@
       gate.classList.add('hidden');
       report.classList.add('visible');
       window.scrollTo(0, 0);
+    }, 650);
+  });
+
+  document.getElementById('enterBtn2').addEventListener('click', function(){
+    var gate = document.getElementById('gate');
+    gate.classList.add('gate-fade-out');
+    setTimeout(function(){
+      window.location.href = 'el_sometimiento.html';
     }, 650);
   });
 </script>

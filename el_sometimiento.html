@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>El Sometimiento — Expediente Confidencial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#040302;
+    --char:#0d0908;
+    --parchment-ink:#a99a80;
+    --parchment-dim:#6d5f47;
+    --blood:#4a0d12;
+    --blood-bright:#7f1b21;
+    --gold:#6b4f1a;
+    --gold-dim:#3c2c10;
+    --ash:#241f19;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--void);
+    color: var(--parchment-ink);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 30% 0%, rgba(74,13,18,0.16), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(107,79,26,0.05), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 3px);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,0.65) 100%);
+    z-index: 1;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 0 0 60px 0;
+    position: relative;
+  }
+
+  /* ---------- Encabezado ---------- */
+  .cover {
+    position: relative;
+    padding: 44px 22px 34px;
+    border-bottom: 1px solid var(--ash);
+    text-align: center;
+  }
+
+  .stamp {
+    display: inline-block;
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--blood-bright);
+    border: 1px solid var(--blood);
+    padding: 4px 10px;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    opacity: 0.85;
+  }
+
+  .eyeglyph {
+    width: 64px;
+    height: 64px;
+    margin: 22px auto 14px;
+    opacity: 0.85;
+    animation: sigil-throb 4s ease-in-out infinite;
+  }
+
+  @keyframes sigil-throb {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(127,27,33,0.15)); }
+    50% { filter: drop-shadow(0 0 12px rgba(127,27,33,0.5)); }
+  }
+
+  .cover h1 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 40px;
+    line-height: 1.05;
+    color: var(--blood-bright);
+    margin: 6px 0 4px;
+    text-shadow: 0 0 20px rgba(127,27,33,0.35);
+  }
+
+  .cover .subtitle {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--parchment-dim);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .cover .attrib {
+    margin-top: 18px;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--parchment-ink);
+    opacity: 0.85;
+  }
+
+  .cover .attrib span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--blood-bright);
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-style: normal;
+  }
+
+  /* ---------- Secciones ---------- */
+  section {
+    padding: 30px 22px;
+    border-bottom: 1px solid rgba(36,31,25,0.9);
+    position: relative;
+  }
+
+  section::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px;
+    height: 0;
+    background: var(--blood-bright);
+    box-shadow: 0 0 8px rgba(127,27,33,0.6);
+    transition: height 1.2s ease;
+  }
+
+  section.in-view::before { height: 100%; }
+
+  .eyebrow {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blood-bright);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--ash), transparent);
+  }
+
+  h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--gold);
+    margin: 0 0 14px;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--parchment-ink);
+    margin: 0 0 14px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  .drop::first-letter {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 46px;
+    color: var(--blood-bright);
+    float: left;
+    line-height: 0.75;
+    padding: 6px 8px 0 0;
+  }
+
+  /* ---------- Citas ---------- */
+  blockquote {
+    margin: 16px 0;
+    padding: 16px 16px 16px 18px;
+    border-left: 2px solid var(--blood);
+    background: linear-gradient(to right, rgba(74,13,18,0.09), transparent);
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #c2b291;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: "☠";
+    position: absolute;
+    left: -12px;
+    top: -6px;
+    background: var(--void);
+    color: var(--blood-bright);
+    font-size: 13px;
+    padding: 0 3px;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--parchment-dim);
+  }
+
+  /* ---------- Tachones ---------- */
+  .redacted {
+    position: relative;
+    cursor: pointer;
+    color: transparent;
+    user-select: none;
+    padding: 0 2px;
+    background: repeating-linear-gradient(
+      100deg,
+      var(--blood-bright) 0px, var(--blood-bright) 2px,
+      #150507 2px, #150507 4px
+    );
+    border-radius: 1px;
+    transition: color 0.3s ease, background 0.3s ease;
+  }
+
+  .redacted.revealed {
+    color: #c2b291;
+    background: none;
+    text-decoration: underline;
+    text-decoration-color: var(--blood-bright);
+    text-decoration-style: wavy;
+  }
+
+  .tap-hint {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--parchment-dim);
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-top: -6px;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Nota final tachada ---------- */
+  .final-note {
+    margin: 16px 0 0;
+    padding: 18px 16px;
+    border: 1px solid var(--blood);
+    background: rgba(74,13,18,0.06);
+    text-align: center;
+  }
+
+  .final-note p {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--blood-bright);
+    margin: 0;
+  }
+
+  /* ---------- Sello de clasificación final ---------- */
+  .classification {
+    margin: 40px 22px 0;
+    padding: 24px 18px;
+    text-align: center;
+    border: 1px solid var(--blood-bright);
+    position: relative;
+  }
+
+  .classification::before,
+  .classification::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--gold-dim);
+  }
+  .classification::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .classification::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .classification .code {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--blood-bright);
+    margin-bottom: 6px;
+  }
+
+  .classification .note {
+    font-size: 12px;
+    color: var(--parchment-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ash);
+    letter-spacing: 1px;
+    padding: 26px 22px 0;
+    font-style: italic;
+    position: relative;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <span class="stamp">Prohibido · Clase Prohibida Absoluta</span>
+    <svg class="eyeglyph" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 32C12 14 26 6 32 6C38 6 52 14 62 32C52 50 38 58 32 58C26 58 12 50 2 32Z"
+            fill="none" stroke="#6b4f1a" stroke-width="1.2" opacity="0.75"/>
+      <circle cx="32" cy="32" r="9" fill="none" stroke="#7f1b21" stroke-width="1.4"/>
+      <circle cx="32" cy="32" r="2.4" fill="#7f1b21"/>
+    </svg>
+    <h1>El Sometimiento</h1>
+    <div class="subtitle">Tratado sobre la verdadera conquista de la varita</div>
+    <div class="attrib">
+      Firmado como "Un Servidor del Verdadero Poder"
+      <span>Autor real desconocido · Círculo íntimo</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="eyebrow">Procedencia</div>
+    <h2>Origen y autor</h2>
+    <p class="drop">A diferencia de otros tratados nacidos de la curiosidad artesanal, este manuscrito nace de la obsesión personal de un mortífago cuyo nombre real jamás aparece en sus páginas. Firma únicamente como "Un Servidor del Verdadero Poder".</p>
+    <p>El estilo de la prosa, cargado de referencias a duelos específicos y a la genealogía de varitas raras, sugiere alguien con acceso privilegiado a registros del Wizengamot —posiblemente infiltrado en el entorno de un varitólogo antes de su desaparición.</p>
+    <p>Se obsesionó con la Varita de Saúco años antes de que su existencia fuera revelada públicamente. Su pregunta inicial fue incómoda: si esa varita es "completamente asentimental", ¿por qué las demás se resisten tanto a cambiar de lealtad?</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Fragmento I</div>
+    <h2>La crítica al combate limpio</h2>
+    <blockquote>
+      Se nos ha enseñado que una varita solo cambia de dueño mediante la derrota en combate. Esto es una mentira conveniente que beneficia a quien ya posee poder heredado. Yo he encontrado un camino distinto: no se necesita vencer a un mago en un instante de gloria. Basta con quebrarlo, lentamente, hasta que la varita entienda que su dueño ya no es digno de ella.
+      <cite>Manuscrito — folio 1</cite>
+    </blockquote>
+    <p>La premisa central: la lealtad no se transfiere por un evento único, sino por un deterioro acumulativo del vínculo original —y ese deterioro, según el autor, puede inducirse artificialmente.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Fragmento II</div>
+    <h2>El método de erosión</h2>
+    <blockquote>
+      Primero, se debe apartar al mago de su varita por periodos prolongados, sin llegar jamás a un desarme formal. La varita, cuasisensible como es, comienza a sentir la ausencia. Segundo, se debe exponer al dueño original a una demostración repetida de su propia impotencia, una y otra vez, hasta que la propia varita perciba que su maestro ha dejado de creer en su derecho a portarla.
+      <cite>Manuscrito — folio 4</cite>
+    </blockquote>
+    <p>El autor teoriza que la resignación psicológica del portador —más que su derrota física— es la verdadera llave de la lealtad de una varita.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Fragmento III</div>
+    <h2>El ritual de coacción prolongada</h2>
+    <blockquote>
+      Se recomienda un mínimo de siete sesiones, espaciadas por lunas, en las que el sujeto sea obligado a presenciar cómo su varita es empuñada por otro frente a él, sin que se le permita intervenir. El dolor físico es secundario; lo que se busca quebrar es la certeza.
+      <cite>Manuscrito — folio 6</cite>
+    </blockquote>
+    <p>Esta sección es la razón por la que incluso sectores no alineados con la Orden del Fénix condenaron el tratado: convierte el vínculo entre mago y varita en un instrumento de sometimiento psicológico sistemático, indistinguible de la tortura prolongada.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Fragmento IV</div>
+    <h2>La madera también recuerda</h2>
+    <p>El autor amplía su teoría más allá del núcleo, hacia la madera misma —lo que él llama <strong>memoria arcana</strong>: no una memoria consciente, sino estructural, tallada en la fibra durante décadas de crecimiento.</p>
+    <blockquote>
+      Se ha discutido largamente sobre lo que el núcleo retiene tras servir a un mago. Pero el núcleo no es el único que recuerda. La madera también posee memoria arcana. Cada especie absorbe magia ambiental mientras crece: de la tierra donde hunde sus raíces, de las estaciones que la atraviesan, de las criaturas mágicas que anidan en sus ramas o se alimentan de su savia. La memoria arcana de la madera es previa al mago, anterior incluso a la fabricación de la varita.
+      <cite>Manuscrito — folio 11</cite>
+    </blockquote>
+    <p>Esto explica, según el autor, por qué su método de erosión funciona mejor con ciertas maderas: cuando la memoria arcana acumulada es antigua y profunda, la varita completa se vuelve más receptiva a percibir el quiebre de voluntad de su portador.</p>
+    <blockquote>
+      Si la madera recuerda el ambiente en el que creció, entonces una varita fabricada con madera proveniente de un lugar de sufrimiento —un bosque donde ocurrió una masacre, un árbol regado con sangre ritual— ya posee, antes de ser tallada, una memoria arcana predispuesta a la sumisión y al miedo. Semejante varita no necesita ser sometida: nace medio sometida.
+      <cite>Manuscrito — folio 12</cite>
+    </blockquote>
+    <p class="tap-hint">Toca el fragmento tachado para revelar la anotación oculta</p>
+    <p>En una nota marginal, tachada con la misma violencia que aparece en otros manuscritos de la época, el autor añade una posible localización de origen para esta madera:
+      <span class="redacted" data-full="el Bosque Prohibido, cerca del claro donde cayeron los primeros centauros en la Rebelión de los Duendes">████████████████████████</span>.
+    </p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Nota final</div>
+    <h2>El secreto que el autor querría ocultar</h2>
+    <p>Lo más perturbador no está en la teoría, sino en una línea final, apenas legible bajo los tachones:</p>
+    <div class="final-note">
+      <p>"Lo he probado tres veces. Solo una funcionó por completo, y el sujeto no sobrevivió para presenciarlo."</p>
+    </div>
+    <p>El tratado nunca especifica quién fue ese sujeto, ni si la varita resultante llegó a manos de algún mortífago de renombre —dejando abierta la posibilidad de que exista, en algún lugar, una varita "conquistada" no por duelo, sino por la ruina lenta de su dueño original.</p>
+  </section>
+
+  <div class="classification">
+    <div class="code">∅∅∅∅∅</div>
+    <div class="note">Prohibido · Sólo círculo íntimo</div>
+  </div>
+
+  <footer>Expediente reconstruido a partir de fragmentos dispersos</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.redacted').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (el.classList.contains('revealed')) return;
+      el.textContent = el.dataset.full;
+      el.classList.add('revealed');
+    });
+  });
+
+  var sections = document.querySelectorAll('section');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.25 });
+  sections.forEach(function(s){ observer.observe(s); });
+</script>
+
+</body>
+</html>
